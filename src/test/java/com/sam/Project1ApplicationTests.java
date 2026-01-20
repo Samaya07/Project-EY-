@@ -42,7 +42,7 @@ class Project1ApplicationTests {
     @Mock private UserMapper userMapper;
 
     @Test
-    void testRegisterUser_Success() {
+    void testUserRegisterationSuccess() {
     	
     	    SignupUserRequest request = new SignupUserRequest("testusername", "test@gmail.com", "test user",
     	            "9438474765", "Password@123", "Password@123", Role.ROLE_USER);

@@ -11,6 +11,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.validation.constraints.NotNull;
 
 @Entity
 public class Reservation {
@@ -26,6 +27,8 @@ public class Reservation {
 	@ManyToOne(fetch=FetchType.LAZY)
 	@JoinColumn(name="tourId", nullable=false)
 	private Tour tour;
+	
+	@NotNull(message="Please enter the number of people for the reservation")
 	private Integer numberOfPersons;
 	private Double totalPrice;
 	private LocalDate reservationDate;

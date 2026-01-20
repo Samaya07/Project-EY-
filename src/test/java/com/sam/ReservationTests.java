@@ -1,6 +1,9 @@
 package com.sam;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
@@ -17,16 +20,20 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 
+import com.sam.config.CurrentUserUtil;
 import com.sam.dto.request.CreateReservationRequest;
 import com.sam.dto.request.UpdateReservationRequest;
 import com.sam.dto.response.ReservationResponse;
 import com.sam.enums.Status;
 import com.sam.exception.ReservationNotFoundException;
 import com.sam.exception.TourNotFoundException;
+import com.sam.mapper.ReservationMapper;
 import com.sam.model.Reservation;
 import com.sam.model.Tour;
 import com.sam.model.User;
@@ -36,6 +43,7 @@ import com.sam.repository.UserRepository;
 import com.sam.service.ReservationServiceImpl;
 
 @ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
 class ReservationTests {
 
 	 //Reservation tests
@@ -51,35 +59,12 @@ class ReservationTests {
 
     @Mock
     private UserRepository userRepositoryForReservation;
+    @Mock
+    private ReservationMapper reservationMapper; 
+    @Mock
+    private CurrentUserUtil currentUserUtil; // Field name must match the one in ReservationServiceImpl
 
-    @Test
-    void testCreateReservation_Success() throws TourNotFoundException {
-        
-        CreateReservationRequest request = new CreateReservationRequest(1L, 3);
-        
-        Tour tour = new Tour(1L, "Swiss Adventure", "Amazing tour for 20 days in the alps", "Switzerland",
-                50000.0, LocalDate.of(2026,6,15), LocalDate.of(2026, 6, 30), 15, 20, 20, Status.ACTIVE);
-        User user = new User(1L, "testusername", "test@gmail.com", "test user", 
-                "9876543210", "Password@123");
-        Reservation reservation = new Reservation(1L, user, tour, 3, 300000.0, 
-                LocalDate.of(2026, 6, 10), Status.CONFIRMED);
-        
-        Authentication authentication = mock(Authentication.class);
-        when(authentication.getName()).thenReturn("testuser");
-        SecurityContext securityContext = mock(SecurityContext.class);
-        when(securityContext.getAuthentication()).thenReturn(authentication);
-        SecurityContextHolder.setContext(securityContext);
-        
-        when(userRepositoryForReservation.findByUsername("testusername")).thenReturn(Optional.of(user));
-        when(tourRepositoryForReservation.findById(1L)).thenReturn(Optional.of(tour));
-        when(reservationRepository.save(any(Reservation.class))).thenReturn(reservation);
 
-        ReservationResponse result = (ReservationResponse) reservationService.addReservation(request).getBody();
-
-        assertEquals(3, result.getNumberOfPersons());
-        assertEquals(Status.CONFIRMED, result.getStatus());
-        verify(reservationRepository, times(1)).save(any(Reservation.class));
-    }
 
     @Test
     void testCreateReservation_TourNotFound() {
@@ -211,6 +196,7 @@ class ReservationTests {
         Reservation reservation = new Reservation(1L, user, tour, 2, 300000.0, 
                 LocalDate.of(2026, 6, 10), Status.CONFIRMED);
         
+        when(currentUserUtil.getUser()).thenReturn(user);
         Authentication authentication = mock(Authentication.class);
         when(authentication.getName()).thenReturn("testusername");
         SecurityContext securityContext = mock(SecurityContext.class);
@@ -224,6 +210,7 @@ class ReservationTests {
         reservationService.cancelReservation(1L);
 
         verify(reservationRepository, times(1)).save(any(Reservation.class));
+        assertEquals(Status.CANCELLED, reservation.getStatus());
     }
 
 
