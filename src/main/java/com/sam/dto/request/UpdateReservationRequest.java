@@ -1,7 +1,5 @@
 package com.sam.dto.request;
 
-import java.time.LocalDate;
-
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -14,8 +12,20 @@ public class UpdateReservationRequest {
 	@Positive(message="The number of people cannot be negative or zero")
 	private Integer numberOfPersons;
 	
-	private LocalDate updatedAt;
 	
+	
+	public UpdateReservationRequest(@NotNull(message = "The Reservation Id cannot be empty") Long id,
+			@Positive(message = "The number of people cannot be negative or zero") Integer numberOfPersons) {
+		super();
+		this.id = id;
+		this.numberOfPersons = numberOfPersons;
+	}
+	
+	public UpdateReservationRequest() {
+		super();
+		// TODO Auto-generated constructor stub
+	}
+
 	public Long getId() {
 		return id;
 	}
@@ -27,14 +37,7 @@ public class UpdateReservationRequest {
 	}
 	public void setNumberOfPersons(Integer numberOfPersons) {
 		this.numberOfPersons = numberOfPersons;
-	}
-	public LocalDate getUpdatedAt() {
-		return updatedAt;
-	}
-	public void setUpdatedAt(LocalDate updatedAt) {
-		this.updatedAt = updatedAt;
-	}
-	
+	}	
 	
 
 }

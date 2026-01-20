@@ -2,7 +2,8 @@ package com.sam.dto.response;
 
 import java.time.LocalDate;
 
-import com.sam.model.Status;
+import com.sam.enums.Status;
+
 
 public class RefundResponse {
 	
@@ -10,7 +11,6 @@ public class RefundResponse {
 	private Long reservationId;
 	private Double amount;
 	private LocalDate refundDate;
-	private String refundSource;
 	private String refundId;
 	private Status status;
 	
@@ -38,12 +38,6 @@ public class RefundResponse {
 	}
 	public void setRefundDate(LocalDate refundDate) {
 		this.refundDate = refundDate;
-	}
-	public String getRefundSource() {
-		return refundSource;
-	}
-	public void setRefundSource(String refundSource) {
-		this.refundSource = refundSource;
 	}
 	public String getRefundId() {
 		return refundId;

@@ -8,6 +8,18 @@ public class LoginUserRequest {
 	private String username;
 	@NotBlank(message="Please enter your password")
 	private String password;
+		
+	
+	public LoginUserRequest(@NotBlank(message = "Username cannot be blank") String username,
+			@NotBlank(message = "Please enter your password") String password) {
+		super();
+		this.username = username;
+		this.password = password;
+	}
+
+	public LoginUserRequest() {
+		super();
+	}
 	
 	public String getUsername() {
 		return username;

@@ -1,4 +1,4 @@
-package com.sam.model;
+package com.sam.enums;
 
 public enum Status {
 	
@@ -7,7 +7,8 @@ public enum Status {
 	CONFIRMED,
 	COMPLETED,
 	CANCELLED,
-	FAILURE
+	FAILURE,
+	FULL
 
 }
 //

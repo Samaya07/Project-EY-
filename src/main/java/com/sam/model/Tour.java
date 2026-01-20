@@ -2,6 +2,8 @@ package com.sam.model;
 
 import java.time.LocalDate;
 
+import com.sam.enums.Status;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -27,6 +29,27 @@ public class Tour {
 	private LocalDate createdAt;
 	private LocalDate updatedAt;
 	
+	
+	public Tour() {
+		super();
+		// TODO Auto-generated constructor stub
+	}
+	public Tour(Long id, String title, String description, String destination, Double pricePerPerson,
+			LocalDate startDate, LocalDate endDate, Integer durationDays, Integer totalSlots, Integer availableSlots,
+			Status status) {
+		super();
+		this.id = id;
+		this.title = title;
+		this.description = description;
+		this.destination = destination;
+		this.pricePerPerson = pricePerPerson;
+		this.startDate = startDate;
+		this.endDate = endDate;
+		this.durationDays = durationDays;
+		this.totalSlots = totalSlots;
+		this.availableSlots = availableSlots;
+		this.status = status;
+	}
 	public Long getId() {
 		return id;
 	}

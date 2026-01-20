@@ -2,6 +2,8 @@ package com.sam.model;
 
 import java.time.LocalDate;
 
+import com.sam.enums.Status;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -26,9 +28,24 @@ public class Reservation {
 	private Tour tour;
 	private Integer numberOfPersons;
 	private Double totalPrice;
-	private LocalDate bookingDate;
+	private LocalDate reservationDate;
 	private Status status;
 	private LocalDate updatedAt;
+	
+	public Reservation() {
+		super();
+	}
+	public Reservation(Long id, User user, Tour tour, Integer numberOfPersons, Double totalPrice,
+			LocalDate reservationDate, Status status) {
+		super();
+		this.id = id;
+		this.user = user;
+		this.tour = tour;
+		this.numberOfPersons = numberOfPersons;
+		this.totalPrice = totalPrice;
+		this.reservationDate = reservationDate;
+		this.status = status;
+	}
 	
 	public Long getId() {
 		return id;
@@ -60,11 +77,11 @@ public class Reservation {
 	public void setTotalPrice(Double totalPrice) {
 		this.totalPrice = totalPrice;
 	}
-	public LocalDate getBookingDate() {
-		return bookingDate;
+	public LocalDate getReservationDate() {
+		return reservationDate;
 	}
-	public void setBookingDate(LocalDate bookingDate) {
-		this.bookingDate = bookingDate;
+	public void setReservationDate(LocalDate reservationDate) {
+		this.reservationDate = reservationDate;
 	}
 	public Status getStatus() {
 		return status;

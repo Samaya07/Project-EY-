@@ -28,7 +28,21 @@ public class Review {
 	private Integer rating;
 	private String comment;
 	private LocalDate reviewDate;
+	private LocalDate updatedAt;
 	
+	
+	public Review() {
+		super();
+	}
+	public Review(Long id, User user, Tour tour, Integer rating, String comment, LocalDate reviewDate) {
+		super();
+		this.id = id;
+		this.user = user;
+		this.tour = tour;
+		this.rating = rating;
+		this.comment = comment;
+		this.reviewDate = reviewDate;
+	}
 	public Long getId() {
 		return id;
 	}
@@ -65,6 +79,12 @@ public class Review {
 	}
 	public void setReviewDate(LocalDate reviewDate) {
 		this.reviewDate = reviewDate;
+	}
+	public LocalDate getUpdatedAt() {
+		return updatedAt;
+	}
+	public void setUpdatedAt(LocalDate updatedAt) {
+		this.updatedAt = updatedAt;
 	}
 	
 	

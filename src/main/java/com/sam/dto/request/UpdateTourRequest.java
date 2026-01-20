@@ -2,9 +2,8 @@ package com.sam.dto.request;
 
 import java.time.LocalDate;
 
-import com.sam.model.Status;
+import com.sam.enums.Status;
 
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
@@ -17,7 +16,6 @@ public class UpdateTourRequest {
 	private String title;
 	private String description;
 	
-	@NotBlank(message="The destination cannot be empty")
 	private String destination;
 	
 	@Positive(message="The price cannot be negative or zero")
@@ -36,8 +34,18 @@ public class UpdateTourRequest {
 	private Integer availableSlots;
 	
 	private Status status;
-	private LocalDate updatedAt;
 	
+	public UpdateTourRequest() {
+		
+	}	
+	
+	public UpdateTourRequest(@NotNull(message = "The Tour Id cannot be empty") Long id,
+			@Positive(message = "The price cannot be negative or zero") Double pricePerPerson) {
+		super();
+		this.id = id;
+		this.pricePerPerson = pricePerPerson;
+	}
+
 	public Long getId() {
 		return id;
 	}
@@ -103,12 +111,6 @@ public class UpdateTourRequest {
 	}
 	public void setStatus(Status status) {
 		this.status = status;
-	}
-	public LocalDate getUpdatedAt() {
-		return updatedAt;
-	}
-	public void setUpdatedAt(LocalDate updatedAt) {
-		this.updatedAt = updatedAt;
 	}
 	
 	

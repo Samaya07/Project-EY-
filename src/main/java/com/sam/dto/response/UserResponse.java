@@ -1,6 +1,5 @@
 package com.sam.dto.response;
 
-import com.sam.model.Role;
 
 public class UserResponse {
 	
@@ -9,7 +8,6 @@ public class UserResponse {
 	private String email;
 	private String fullName;
 	private String phoneNumber;
-	private Role role;
 	
 	public Long getId() {
 		return id;
@@ -40,12 +38,6 @@ public class UserResponse {
 	}
 	public void setPhoneNumber(String phoneNumber) {
 		this.phoneNumber = phoneNumber;
-	}
-	public Role getRole() {
-		return role;
-	}
-	public void setRole(Role role) {
-		this.role = role;
 	}
 	
 	

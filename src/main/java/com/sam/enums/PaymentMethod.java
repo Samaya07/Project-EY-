@@ -1,4 +1,4 @@
-package com.sam.model;
+package com.sam.enums;
 
 public enum PaymentMethod {
 	

@@ -2,7 +2,8 @@ package com.sam.dto.response;
 
 import java.time.LocalDate;
 
-import com.sam.model.Status;
+import com.sam.enums.Status;
+
 
 public class ReservationResponse {
 		
@@ -20,6 +21,7 @@ public class ReservationResponse {
 	public void setId(Long id) {
 		this.id = id;
 	}
+	
 	public Long getTourId() {
 		return tourId;
 	}

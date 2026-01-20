@@ -2,7 +2,8 @@ package com.sam.dto.response;
 
 import java.time.LocalDate;
 
-import com.sam.model.Status;
+import com.sam.enums.Status;
+
 
 public class TourResponse {
 	
@@ -10,7 +11,7 @@ public class TourResponse {
 	private String title;
 	private String description;
 	private String destination;
-	private double pricePerPerson;
+	private Double pricePerPerson;
 	private LocalDate startDate;
 	private LocalDate endDate;
 	private Integer durationDays;
@@ -42,10 +43,10 @@ public class TourResponse {
 	public void setDestination(String destination) {
 		this.destination = destination;
 	}
-	public double getPricePerPerson() {
+	public Double getPricePerPerson() {
 		return pricePerPerson;
 	}
-	public void setPricePerPerson(double pricePerPerson) {
+	public void setPricePerPerson(Double pricePerPerson) {
 		this.pricePerPerson = pricePerPerson;
 	}
 	public LocalDate getStartDate() {

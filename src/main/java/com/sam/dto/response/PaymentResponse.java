@@ -2,8 +2,9 @@ package com.sam.dto.response;
 
 import java.time.LocalDate;
 
-import com.sam.model.PaymentMethod;
-import com.sam.model.Status;
+import com.sam.enums.PaymentMethod;
+import com.sam.enums.Status;
+
 
 public class PaymentResponse {
 	
@@ -14,6 +15,7 @@ public class PaymentResponse {
 	private PaymentMethod paymentMethod;
 	private String transactionId;
 	private Status status;
+	private Long userId;
 	
 	public Long getId() {
 		return id;
@@ -56,6 +58,12 @@ public class PaymentResponse {
 	}
 	public void setStatus(Status status) {
 		this.status = status;
+	}
+	public Long getUserId() {
+		return userId;
+	}
+	public void setUserId(Long userId) {
+		this.userId = userId;
 	}
 	
 	

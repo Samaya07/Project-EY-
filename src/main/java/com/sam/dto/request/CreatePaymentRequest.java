@@ -1,8 +1,7 @@
 package com.sam.dto.request;
 
-import java.time.LocalDate;
 
-import com.sam.model.PaymentMethod;
+import com.sam.enums.PaymentMethod;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -15,7 +14,6 @@ public class CreatePaymentRequest {
 	@Positive(message="The amount cannot be negative or zero")
 	private Double amount;
 	
-	private LocalDate paymentDate;
 	private PaymentMethod paymentMethod;
 	private String transactionId;
 	
@@ -30,12 +28,6 @@ public class CreatePaymentRequest {
 	}
 	public void setAmount(Double amount) {
 		this.amount = amount;
-	}
-	public LocalDate getPaymentDate() {
-		return paymentDate;
-	}
-	public void setPaymentDate(LocalDate paymentDate) {
-		this.paymentDate = paymentDate;
 	}
 	public PaymentMethod getPaymentMethod() {
 		return paymentMethod;

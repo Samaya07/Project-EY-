@@ -2,6 +2,9 @@ package com.sam.model;
 
 import java.time.LocalDate;
 
+import com.sam.enums.PaymentMethod;
+import com.sam.enums.Status;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
@@ -20,6 +23,10 @@ public class Payment {
 	@ManyToOne(fetch=FetchType.LAZY)
 	@JoinColumn(name="reservationId", nullable=false)
 	private Reservation reservation;
+	
+	@ManyToOne(fetch=FetchType.LAZY)
+	@JoinColumn(name="userId", nullable=false)
+	private User user;
 	
 	private Double amount;
 	private LocalDate paymentDate;
@@ -68,6 +75,12 @@ public class Payment {
 	}
 	public void setPaymentStatus(Status paymentStatus) {
 		this.paymentStatus = paymentStatus;
+	}
+	public User getUser() {
+		return user;
+	}
+	public void setUser(User user) {
+		this.user = user;
 	}
 	
 	

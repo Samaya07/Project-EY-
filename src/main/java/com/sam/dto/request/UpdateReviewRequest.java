@@ -1,16 +1,14 @@
 package com.sam.dto.request;
 
-import java.time.LocalDate;
-
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 
 public class UpdateReviewRequest {
 	
-	private String id;
+	@NotNull(message="The Review ID cannot be null")
+	private Long id;
 	
-	@NotNull(message="The tour ID cannot be null")
 	private Long tourId;
 	
 	@Min(value=1, message="The minimum rating possible is 1")
@@ -18,13 +16,27 @@ public class UpdateReviewRequest {
 	private Integer rating;
 	
 	private String comment;
-	private LocalDate updatedAt;
 
-	public String getId() {
+	
+	public UpdateReviewRequest(@NotNull(message = "The Review ID cannot be null") Long id, Long tourId,
+			@Min(value = 1, message = "The minimum rating possible is 1") @Max(value = 10, message = "The maximum rating possible is 10") Integer rating) {
+		super();
+		this.id = id;
+		this.tourId = tourId;
+		this.rating = rating;
+	}
+	
+
+	public UpdateReviewRequest() {
+		super();
+	}
+
+
+	public Long getId() {
 		return id;
 	}
 
-	public void setId(String id) {
+	public void setId(Long id) {
 		this.id = id;
 	}
 
@@ -51,15 +63,5 @@ public class UpdateReviewRequest {
 	public void setComment(String comment) {
 		this.comment = comment;
 	}
-
-	public LocalDate getUpdatedAt() {
-		return updatedAt;
-	}
-
-	public void setUpdatedAt(LocalDate updatedAt) {
-		this.updatedAt = updatedAt;
-	}
-	
-	
 
 }

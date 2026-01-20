@@ -1,5 +1,7 @@
 package com.sam.mapper;
 
+import java.time.LocalDate;
+
 import org.springframework.stereotype.Component;
 
 import com.sam.dto.request.CreateTourRequest;
@@ -24,27 +26,24 @@ public class TourMapper {
 		tour.setTotalSlots(request.getTotalSlots());
 		tour.setAvailableSlots(request.getAvailableSlots());
 		tour.setStatus(request.getStatus());
-		tour.setCreatedAt(request.getCreatedAt());
+		tour.setCreatedAt(LocalDate.now());
 		
 		return tour;
 	}
 	
-	public Tour updateRequestToTour(UpdateTourRequest request)
+	public Tour updateRequestToTour(UpdateTourRequest request, Tour tour)
 	{
-		Tour tour = new Tour();
-		
-		tour.setId(request.getId());
-		tour.setTitle(request.getTitle());
-		tour.setDescription(request.getDescription());
-		tour.setDestination(request.getDestination());
-		tour.setPricePerPerson(request.getPricePerPerson());
-		tour.setStartDate(request.getStartDate());
-		tour.setEndDate(request.getEndDate());
-		tour.setDurationDays(request.getDurationDays());
-		tour.setTotalSlots(request.getTotalSlots());
-		tour.setAvailableSlots(request.getAvailableSlots());
-		tour.setStatus(request.getStatus());
-		tour.setUpdatedAt(request.getUpdatedAt());
+		if(request.getTitle() != null) tour.setTitle(request.getTitle());
+		if(request.getDescription() != null) tour.setDescription(request.getDescription());
+		if(request.getDestination() != null) tour.setDestination(request.getDestination());
+		if(request.getPricePerPerson() != null) tour.setPricePerPerson(request.getPricePerPerson());
+		if(request.getStartDate() != null) tour.setStartDate(request.getStartDate());
+		if(request.getEndDate() != null) tour.setEndDate(request.getEndDate());
+		if(request.getDurationDays() != null) tour.setDurationDays(request.getDurationDays());
+		if(request.getTotalSlots() != null) tour.setTotalSlots(request.getTotalSlots());
+		if(request.getAvailableSlots() != null) tour.setAvailableSlots(request.getAvailableSlots());
+		if(request.getStatus() != null) tour.setStatus(request.getStatus());
+		tour.setUpdatedAt(LocalDate.now());
 		
 		return tour;
 	}

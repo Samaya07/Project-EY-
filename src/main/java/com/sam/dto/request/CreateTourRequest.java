@@ -2,7 +2,9 @@ package com.sam.dto.request;
 
 import java.time.LocalDate;
 
-import com.sam.model.Status;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import com.sam.enums.Status;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
@@ -19,7 +21,9 @@ public class CreateTourRequest {
 	@Positive(message="The price cannot be negative or zero")
 	private Double pricePerPerson;
 	
+	@DateTimeFormat(pattern = "yyyy-MM-dd")
 	private LocalDate startDate;
+	@DateTimeFormat(pattern = "yyyy-MM-dd")
 	private LocalDate endDate;
 	
 	@Positive(message="The durationDays cannot be negative or zero")
@@ -32,8 +36,26 @@ public class CreateTourRequest {
 	private Integer availableSlots;
 	
 	private Status status;
-	private LocalDate createdAt;
 	
+	
+	public CreateTourRequest(String title, String description,
+			@NotBlank(message = "The destination cannot be blank") String destination,
+			@Positive(message = "The price cannot be negative or zero") Double pricePerPerson, LocalDate startDate,
+			LocalDate endDate, @Positive(message = "The durationDays cannot be negative or zero") Integer durationDays,
+			@Positive(message = "The total slots cannot be negative or zero") Integer totalSlots,
+			@PositiveOrZero(message = "The available slots cannot be negative") Integer availableSlots, Status status) {
+		super();
+		this.title = title;
+		this.description = description;
+		this.destination = destination;
+		this.pricePerPerson = pricePerPerson;
+		this.startDate = startDate;
+		this.endDate = endDate;
+		this.durationDays = durationDays;
+		this.totalSlots = totalSlots;
+		this.availableSlots = availableSlots;
+		this.status = status;
+	}
 	public String getTitle() {
 		return title;
 	}
@@ -94,13 +116,5 @@ public class CreateTourRequest {
 	public void setStatus(Status status) {
 		this.status = status;
 	}
-	public LocalDate getCreatedAt() {
-		return createdAt;
-	}
-	public void setCreatedAt(LocalDate createdAt) {
-		this.createdAt = createdAt;
-	}
-	
-	
 
 }
